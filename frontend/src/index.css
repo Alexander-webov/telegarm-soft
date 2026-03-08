@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  body {
+    background: #080a10;
+    color: #e8eaf0;
+    font-family: 'Syne', sans-serif;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.025) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+  }
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #252836; border-radius: 2px; }
+}
+
+@layer components {
+  .card {
+    @apply bg-surface border border-border rounded-xl overflow-hidden;
+  }
+  .btn-primary {
+    @apply bg-accent text-black font-bold text-sm px-4 py-2 rounded-lg
+           hover:brightness-110 active:scale-95 transition-all flex items-center gap-2;
+  }
+  .btn-ghost {
+    @apply bg-surface2 text-[#e8eaf0] border border-border text-sm px-4 py-2 rounded-lg
+           hover:border-accent hover:text-accent transition-all flex items-center gap-2;
+  }
+  .badge-green  { @apply inline-flex px-2 py-0.5 rounded text-xs font-mono font-semibold bg-green/10 text-green border border-green/20; }
+  .badge-red    { @apply inline-flex px-2 py-0.5 rounded text-xs font-mono font-semibold bg-red/10 text-red border border-red/20; }
+  .badge-blue   { @apply inline-flex px-2 py-0.5 rounded text-xs font-mono font-semibold bg-accent/10 text-accent border border-accent/20; }
+  .badge-yellow { @apply inline-flex px-2 py-0.5 rounded text-xs font-mono font-semibold bg-yellow/10 text-yellow border border-yellow/20; }
+  .badge-purple { @apply inline-flex px-2 py-0.5 rounded text-xs font-mono font-semibold bg-accent3/10 text-purple-400 border border-accent3/20; }
+  .input {
+    @apply w-full bg-surface2 border border-border rounded-lg px-3 py-2 text-sm
+           text-[#e8eaf0] outline-none focus:border-accent transition-colors;
+  }
+  .stat-card {
+    @apply card p-5 relative overflow-hidden hover:border-accent/30 transition-colors;
+  }
+}
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(16px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes pulse-dot {
+  0%,100% { box-shadow: 0 0 0 0 rgba(0,255,157,0.4); }
+  50%      { box-shadow: 0 0 0 6px rgba(0,255,157,0); }
+}
+.animate-fade-up { animation: fadeUp .35s ease both; }
+.pulse-dot { animation: pulse-dot 2s infinite; }

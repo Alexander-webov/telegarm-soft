@@ -1,0 +1,35 @@
+fastapi==0.111.0
+uvicorn[standard]==0.30.1
+sqlalchemy[asyncio]==2.0.31
+asyncpg==0.29.0
+alembic==1.13.2
+redis[asyncio]==5.0.7
+celery[redis]==5.4.0
+flower==2.0.1
+
+# Telegram
+telethon==1.36.0
+aiogram==3.10.0
+cryptg==0.4.0        # ускорение шифрования Telethon
+
+# Auth / Security
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-multipart==0.0.9
+
+# HTTP
+httpx==0.27.0
+aiohttp==3.9.5
+
+# Utils
+pydantic==2.8.2
+pydantic-settings==2.3.4
+python-dotenv==1.0.1
+loguru==0.7.2
+orjson==3.10.6
+pytz==2024.1
+
+# Proxy support
+python-socks[asyncio]==2.4.4
+aiohttp-socks==0.8.4
+websockets==12.0
